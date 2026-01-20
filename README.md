@@ -1,28 +1,32 @@
-# ₿ Bitcoin Transaction Analysis (ML)
+# 📉 Bitcoin Market Analysis (ML)
 
-> **Context:** Big Data & Machine Learning Module.
-> **Goal:** Analyze Bitcoin blockchain logs to cluster transaction types and predict fees using Supervised and Unsupervised Learning.
-> **Dataset:** Real Bitcoin transaction history (Input/Output values, Fees).
+> **Context:** Big Data & Machine Learning Project.
+> **Goal:** Analyze Bitcoin OHLCV data (Open, High, Low, Close, Volume) to detect market regimes and predict short-term price movements.
+> **Dataset:** Real Bitcoin 1-minute interval logs.
 
 ## 📊 Project Overview
-This project applies Data Mining techniques to a financial dataset to uncover patterns in cryptocurrency usage.
-We explored two main approaches:
+This project applies Machine Learning techniques to financial time-series data to identify market conditions and create a basic trading signal.
 
-### 1. Unsupervised Learning: Clustering (K-Means)
-**Objective:** Segment transactions into distinct categories based on behavior without predefined labels.
-* **Algorithm:** K-Means Clustering.
-* **Features Used:** Input value vs. Output value.
-* **Result:** Identification of "Whale" movements vs. Micro-transactions.
+### 1. Market Segmentation (Unsupervised Learning)
+**Goal:** Group market behaviors into distinct clusters without predefined labels.
+* **Algorithm:** **K-Means Clustering**.
+* **Method:**
+    * Features: `Open`, `High`, `Low`, `Close`, `Volume`.
+    * Normalization: Used `StandardScaler` to handle scale differences between Price (~$69k) and Volume.
+    * Optimization: Used the **Elbow Method** to determine the optimal number of clusters ($k=4$).
+* **Result:** The algorithm identified 4 distinct market regimes.
 
-### 2. Supervised Learning: Prediction (Decision Tree)
-**Objective:** Predict the **Transaction Fee** based on the transaction characteristics.
-* **Algorithm:** Decision Tree Regressor.
-* **Target Variable:** `Fee`.
-* **Predictors:** `Input_value`, `Output_value`.
-* **Performance:** The model learns the correlation between the volume of Bitcoin moved and the network fee required.
+### 2. Price Direction Prediction (Supervised Learning)
+**Goal:** Predict if the Bitcoin price will **increase** significantly in the next 10 minutes.
+* **Algorithm:** **Decision Tree Classifier** (`max_depth=10`).
+* **Target Engineering:**
+    * Look-ahead horizon: **10 minutes** (`shift(-10)`).
+    * Logic: If `Future_Price > Current_Price + 0.1%`, then **Target = 1 (Buy)**, else **0 (Sell/Hold)**.
+* **Performance:** Achieved an accuracy of **~51.7%** on unseen test data.
+    * *Note: Financial data is notoriously noisy; >50% indicates a slight edge over random chance.*
 
 ## 🛠️ Tech Stack
-* **Python:** Core language.
-* **Pandas:** Data manipulation and cleaning of CSV logs.
-* **Scikit-Learn:** Implementation of K-Means and Decision Trees.
-* **Matplotlib:** Visualization of clusters and regression lines.
+* **Python**: Core logic.
+* **Pandas**: Efficient handling of 180,000+ rows of financial logs.
+* **Scikit-Learn**: Implementation of `KMeans` and `DecisionTreeClassifier`.
+* **Matplotlib**: Visualization of the Elbow Curve and cluster distribution.
