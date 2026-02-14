@@ -1,10 +1,12 @@
-# 📉 Bitcoin Market Analysis (ML)
+# Bitcoin Market Analysis 
 
-> **Context:** Big Data & Machine Learning Project.
-> **Goal:** Analyze Bitcoin OHLCV data (Open, High, Low, Close, Volume) to detect market regimes and predict short-term price movements.
-> **Dataset:** Real Bitcoin 1-minute interval logs.
+ **Context:** Big Data & Machine Learning Project.
+ 
+ **Goal:** Analyze Bitcoin OHLCV data (Open, High, Low, Close, Volume) to detect market regimes and predict short-term price movements.
+ 
+ **Dataset:** Real Bitcoin 1-minute interval logs.
 
-## 📊 Project Overview
+## Project Overview
 This project applies Machine Learning techniques to financial time-series data to identify market conditions and create a basic trading signal.
 
 ### 1. Market Segmentation (Unsupervised Learning)
@@ -25,7 +27,7 @@ This project applies Machine Learning techniques to financial time-series data t
 * **Performance:** Achieved an accuracy of **~51.7%** on unseen test data.
     * *Note: Financial data is notoriously noisy; >50% indicates a slight edge over random chance.*
 
-## 🛠️ Tech Stack
+## Tech Stack
 * **Python**: Core logic.
 * **Pandas**: Efficient handling of 180,000+ rows of financial logs.
 * **Scikit-Learn**: Implementation of `KMeans` and `DecisionTreeClassifier`.
